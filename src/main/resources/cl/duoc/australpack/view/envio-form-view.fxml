@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.australpack.controller.EnvioFormController"
+      spacing="12" prefWidth="600" prefHeight="620" styleClass="contenedor-principal">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <VBox styleClass="header-panel">
+        <Label fx:id="lblTituloFormulario" text="Registrar nuevo envío" styleClass="titulo"/>
+    </VBox>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="scroll-formulario">
+        <VBox spacing="10" styleClass="panel-formulario">
+        <Label text="Datos generales del envío" styleClass="titulo-seccion"/>
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Tipo de envío" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbTipo" promptText="Seleccione tipo" maxWidth="Infinity"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Código de envío" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCodigo" promptText="EST-0000 / REF-0000 / PAL-0000"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Estado" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbEstado" maxWidth="Infinity"
+                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Destinatario" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtDestinatario" promptText="Nombre completo o razón social"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Label text="Ciudad de destino" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtDestinoCiudad" promptText="Ej: Puerto Montt"
+                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            <Label text="Peso (kg)" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtPesoKg" promptText="0.1 a 500.0"
+                       GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <Separator/>
+        <Label text="Datos específicos según tipo" styleClass="titulo-seccion"/>
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Tipo de embalaje" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbTipoEmbalaje" promptText="Seleccione embalaje" maxWidth="Infinity"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Temperatura (°C)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTemperatura" promptText="-25 a 10"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Cantidad de pallets" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCantidadPallets" promptText="1 a 10"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <Separator/>
+        <Label text="Remitente" styleClass="titulo-seccion"/>
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Remitente registrado" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbRemitente" promptText="Seleccione remitente" maxWidth="Infinity"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <VBox spacing="8" styleClass="panel-detalle">
+            <Label text="Alta rápida de remitente" styleClass="titulo-seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRutRemitente" promptText="Ej: 12.345.678-9"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombreRemitente" promptText="Mínimo 3 caracteres"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefonoRemitente" promptText="9 dígitos numéricos"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox alignment="CENTER_RIGHT">
+                <Button fx:id="btnGuardarRemitente" text="Registrar remitente"
+                        onAction="#onGuardarRemitente" styleClass="btn-secundario"/>
+            </HBox>
+        </VBox>
+        </VBox>
+    </ScrollPane>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="36" wrapText="true" styleClass="mensaje-base"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar" styleClass="btn-secundario"/>
+        <Button fx:id="btnGuardar" text="Guardar" defaultButton="true" onAction="#onGuardar" styleClass="btn-primario"/>
+    </HBox>
+</VBox>

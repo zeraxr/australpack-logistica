@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.australpack.controller.MainController"
+      spacing="12" prefWidth="1160" prefHeight="700" styleClass="contenedor-principal">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <VBox styleClass="header-panel" spacing="2">
+        <Label text="AustralPack Logística — Gestión de Encomiendas y Despacho Regional" styleClass="titulo"/>
+        <Label text="Control operativo de encomiendas, tarifas y trazabilidad regional" styleClass="subtitulo"/>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="barra-acciones">
+        <TextField fx:id="txtBuscar"
+                   promptText="Buscar en tiempo real por código, remitente o destinatario..."
+                   HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnNuevo" text="Nuevo envío" onAction="#onNuevo" styleClass="btn-primario"/>
+        <Button fx:id="btnEditar" text="Editar envío" onAction="#onEditar" styleClass="btn-secundario"/>
+        <Button fx:id="btnEliminar" text="Eliminar envío" onAction="#onEliminar" styleClass="btn-peligro"/>
+    </HBox>
+
+    <TableView fx:id="tablaEnvios" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="135"/>
+            <TableColumn fx:id="colRemitente" text="Remitente" prefWidth="210"/>
+            <TableColumn fx:id="colDestinatario" text="Destinatario" prefWidth="175"/>
+            <TableColumn fx:id="colDestino" text="Destino" prefWidth="125"/>
+            <TableColumn fx:id="colPeso" text="Peso (kg)" prefWidth="90"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+            <TableColumn fx:id="colHoras" text="Tránsito (h)" prefWidth="88"/>
+            <TableColumn fx:id="colTarifa" text="Tarifa" prefWidth="95"/>
+        </columns>
+    </TableView>
+
+    <VBox spacing="8" styleClass="panel-detalle">
+        <Label fx:id="lblEtiqueta"
+               text="Seleccione un envío de la tabla para visualizar su etiqueta de despacho."
+               wrapText="true" styleClass="etiqueta-despacho"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Descuento (%):"/>
+            <TextField fx:id="txtDescuento" promptText="0 a 30" prefWidth="90"/>
+            <Button fx:id="btnCalcularDescuento" text="Calcular tarifa con descuento"
+                    onAction="#onCalcularDescuento" styleClass="btn-secundario"/>
+            <Label fx:id="lblTarifaDescuento" text="" styleClass="tarifa-descuento"/>
+        </HBox>
+    </VBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="36" wrapText="true" styleClass="mensaje-base"/>
+</VBox>
